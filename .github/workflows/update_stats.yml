@@ -23,19 +23,19 @@ jobs:
         env:
           DATE: ${{ github.event.client_payload.date }}
           USER_ID: ${{ github.event.client_payload.user_id }}
-          CITY: ${{ github.event.client_payload.city }}
-          REGION: ${{ github.event.client_payload.region }}
-          DEVICE_MODEL: ${{ github.event.client_payload.device_model }}
-          DEVICE_MANUFACTURER: ${{ github.event.client_payload.device_manufacturer }}
-          ANDROID_API: ${{ github.event.client_payload.android_api }}
-          TOTAL_AI_CREDITS: ${{ github.event.client_payload.total_ai_credits }}
-          WEEKLY_AI_CREDITS: ${{ github.event.client_payload.weekly_ai_credits }}
-          MONTHLY_AI_CREDITS: ${{ github.event.client_payload.monthly_ai_credits }}
-          APP_VERSION: ${{ github.event.client_payload.app_version }}
-          FIRST_SEEN: ${{ github.event.client_payload.first_seen }}
-          LAST_SEEN: ${{ github.event.client_payload.last_seen }}
-          DAYS_ACTIVE_LAST_30: ${{ github.event.client_payload.days_active_last_30 }}
-          GRADE_LEVEL: ${{ github.event.client_payload.grade_level }}
+          CITY: ${{ github.event.client_payload.stats.city }}
+          REGION: ${{ github.event.client_payload.stats.region }}
+          DEVICE_MODEL: ${{ github.event.client_payload.stats.device_model }}
+          DEVICE_MANUFACTURER: ${{ github.event.client_payload.stats.device_manufacturer }}
+          ANDROID_API: ${{ github.event.client_payload.stats.android_api }}
+          TOTAL_AI_CREDITS: ${{ github.event.client_payload.stats.total_ai_credits }}
+          WEEKLY_AI_CREDITS: ${{ github.event.client_payload.stats.weekly_ai_credits }}
+          MONTHLY_AI_CREDITS: ${{ github.event.client_payload.stats.monthly_ai_credits }}
+          APP_VERSION: ${{ github.event.client_payload.stats.app_version }}
+          FIRST_SEEN: ${{ github.event.client_payload.stats.first_seen }}
+          LAST_SEEN: ${{ github.event.client_payload.stats.last_seen }}
+          DAYS_ACTIVE_LAST_30: ${{ github.event.client_payload.stats.days_active_last_30 }}
+          GRADE_LEVEL: ${{ github.event.client_payload.stats.grade_level }}
         run: |
           FILE="stats.json"
 
