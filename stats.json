@@ -23,6 +23,16 @@
       "total_ai_credits": 0,
       "weekly_ai_credits": 0,
       "monthly_ai_credits": 0
+    },
+    "75ba9c33bc5efe2a": {
+      "city": "Coueron",
+      "region": "Pays de la Loire",
+      "device_model": "WIKO T10",
+      "device_manufacturer": "WIKO",
+      "android_api": 30,
+      "total_ai_credits": 0,
+      "weekly_ai_credits": 0,
+      "monthly_ai_credits": 0
     }
   }
 }
