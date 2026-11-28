@@ -50,5 +50,18 @@
     "comment": "com.google.ai.client.generativeai.type.ServerException: Unexpected Response:\n{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n kotlinx.serialization.MissingFieldException: Field 'details' is required for type with serial name 'com.google.ai.client.generativeai.common.server.GRpcError', but it was missing at path: $.error\n\tat com.google.ai.client.generativeai.type.GoogleGenerativeAIException$Companion.from(Exceptions.kt:43)\n\tat com.google.ai.client.generativeai.GenerativeModel.generateContent(GenerativeModel.kt:108)\n\tat com.google.ai.client.generativeai.GenerativeModel$generateContent$1.invokeSuspend(GenerativeModel.kt:15)\n\tat kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)\n\tat kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)\n\tat android.os.Handler.handleCallback(Handler.java:1095)\n\tat android.os.Handler.dispatchMessageImpl(Handler.java:135)\n\tat android.os.Handler.dispatchMessage(Handler.java:125)\n\tat android.os.Looper.loopOnce(Looper.java:321)\n\tat android.os.Looper.loop(Looper.java:422)\n\tat android.app.ActivityThread.main(ActivityThread.java:10616)\n\tat java.lang.reflect.Method.invoke(Native Method)\n\tat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:635)\n\tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:982)\n",
     "is_error": true,
     "success": false
+  },
+  {
+    "id": "c8b35bd90222eef4",
+    "date": "2026-11-28 16:06:33",
+    "subject": "2i2d - SIN",
+    "homework": "Relire les pages 2 à 18 du livret C++ →→ TEST prévu !",
+    "strategy": "FLASHCARDS",
+    "prompt": "Tu es un assistant pédagogique efficace et ultra-concis spécialisé dans le programme scolaire français. Tu aides un élève en études à préparer son cours de 2i2d - SIN.\nUtilise un langage naturel, pédagogique et clair. Sois bienveillant et simple dans tes explications.\n\n--- CONTEXTE DU TRAVAIL ---\n- TYPE : ÉVALUATION (Test)\n- ÉCHÉANCE : Dans -20785 jours\n- OBJECTIF : Cibler les notions critiques qui tombent souvent en examen pour maximiser la note.\n- SUJET D'ÉTUDE : \"Relire les pages 2 à 18 du livret C++ →→ TEST prévu !\"\n\n--- DIRECTIVES DE RÉDACTION (STRICTES) ---\n1. COMMENCE DIRECTEMENT par le contenu. PAS de bonjour, PAS d'introduction, PAS de conclusion.\n2. FORMAT : Utilise le Markdown standard. Utilise systématiquement le **gras** pour souligner les concepts clés.\n3. RELEVANCE : Reste strictement focalisé sur le domaine littéraire\/historique\/linguistique de la matière (2i2d - SIN). N'invente PAS de données chiffrées ou mathématiques inutiles. N'utilise PAS de LaTeX ou de fractions sauf si c'est indispensable (ex: une date ou un siècle).\n4. CLARTÉ : Fais des phrases courtes et utilise des listes à puces pour la lisibilité sur mobile.\n\n--- GÉNÉRATION DE FLASHCARDS ---\nGénère exactement 8 flashcards (Recto: Question \/ Verso: Réponse).\n- Varie les types de questions (définitions, calculs, compréhension).\n- Réponds UNIQUEMENT par un objet JSON : { \"cards\": [ { \"front\": \"...\", \"back\": \"...\" } ] }",
+    "response": "Error: Limite de requêtes atteinte ou erreur de génération.",
+    "render_info": "Subject: 2i2d - SIN",
+    "comment": "",
+    "is_error": true,
+    "success": false
   }
 ]
