@@ -2,53 +2,95 @@ name: Update Stats
 on:
   repository_dispatch:
     types: [app_usage]
+
+# Évite les conflits de push quand plusieurs utilisateurs envoient en même temps
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
 jobs:
   update-stats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           token: ${{ secrets.TOKEN }}
+
       - name: Update stats
+        env:
+          DATE: ${{ github.event.client_payload.date }}
+          USER_ID: ${{ github.event.client_payload.user_id }}
+          CITY: ${{ github.event.client_payload.city }}
+          REGION: ${{ github.event.client_payload.region }}
+          DEVICE_MODEL: ${{ github.event.client_payload.device_model }}
+          DEVICE_MANUFACTURER: ${{ github.event.client_payload.device_manufacturer }}
+          ANDROID_API: ${{ github.event.client_payload.android_api }}
+          TOTAL_AI_CREDITS: ${{ github.event.client_payload.total_ai_credits }}
+          WEEKLY_AI_CREDITS: ${{ github.event.client_payload.weekly_ai_credits }}
+          MONTHLY_AI_CREDITS: ${{ github.event.client_payload.monthly_ai_credits }}
+          APP_VERSION: ${{ github.event.client_payload.app_version }}
+          FIRST_SEEN: ${{ github.event.client_payload.first_seen }}
+          LAST_SEEN: ${{ github.event.client_payload.last_seen }}
+          DAYS_ACTIVE_LAST_30: ${{ github.event.client_payload.days_active_last_30 }}
+          GRADE_LEVEL: ${{ github.event.client_payload.grade_level }}
         run: |
-          DATE="${{ github.event.client_payload.date }}"
-          USER_ID="${{ github.event.client_payload.user_id }}"
-          CITY="${{ github.event.client_payload.city }}"
-          REGION="${{ github.event.client_payload.region }}"
-          DEVICE_MODEL="${{ github.event.client_payload.device_model }}"
-          DEVICE_MANUFACTURER="${{ github.event.client_payload.device_manufacturer }}"
-          ANDROID_API="${{ github.event.client_payload.android_api }}"
-          TOTAL_AI_CREDITS="${{ github.event.client_payload.total_ai_credits }}"
-          WEEKLY_AI_CREDITS="${{ github.event.client_payload.weekly_ai_credits }}"
-          MONTHLY_AI_CREDITS="${{ github.event.client_payload.monthly_ai_credits }}"
           FILE="stats.json"
 
-          echo "Date: $DATE | User: $USER_ID"
-          echo "City: $CITY | Region: $REGION"
-          echo "Device: $DEVICE_MANUFACTURER $DEVICE_MODEL (API $ANDROID_API)"
-          echo "Credits — total: $TOTAL_AI_CREDITS | weekly: $WEEKLY_AI_CREDITS | monthly: $MONTHLY_AI_CREDITS"
+          # Validation des champs obligatoires
+          DATE_RE='^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+          [[ "$DATE" =~ $DATE_RE ]] || { echo "Date invalide"; exit 1; }
+          [[ "$USER_ID" =~ ^[A-Za-z0-9_-]{8,64}$ ]] || { echo "user_id invalide"; exit 1; }
 
-          # Validate numeric fields — fallback to 0 if empty or non-numeric
-          [[ "$ANDROID_API" =~ ^[0-9]+$ ]]      || ANDROID_API=0
-          [[ "$TOTAL_AI_CREDITS" =~ ^[0-9]+$ ]] || TOTAL_AI_CREDITS=0
-          [[ "$WEEKLY_AI_CREDITS" =~ ^[0-9]+$ ]]  || WEEKLY_AI_CREDITS=0
-          [[ "$MONTHLY_AI_CREDITS" =~ ^[0-9]+$ ]] || MONTHLY_AI_CREDITS=0
+          # Champs numériques : 0 si vide ou non numérique
+          [[ "$ANDROID_API" =~ ^[0-9]+$ ]]         || ANDROID_API=0
+          [[ "$TOTAL_AI_CREDITS" =~ ^[0-9]+$ ]]    || TOTAL_AI_CREDITS=0
+          [[ "$WEEKLY_AI_CREDITS" =~ ^[0-9]+$ ]]   || WEEKLY_AI_CREDITS=0
+          [[ "$MONTHLY_AI_CREDITS" =~ ^[0-9]+$ ]]  || MONTHLY_AI_CREDITS=0
+          [[ "$DAYS_ACTIVE_LAST_30" =~ ^[0-9]+$ ]] || DAYS_ACTIVE_LAST_30=0
+
+          # Champs date : chaîne vide si format invalide
+          [[ "$FIRST_SEEN" =~ $DATE_RE ]] || FIRST_SEEN=""
+          [[ "$LAST_SEEN" =~ $DATE_RE ]]  || LAST_SEEN=""
+
+          # Limite la longueur des champs texte libres
+          CITY="${CITY:0:60}"
+          REGION="${REGION:0:60}"
+          DEVICE_MODEL="${DEVICE_MODEL:0:60}"
+          DEVICE_MANUFACTURER="${DEVICE_MANUFACTURER:0:60}"
+          APP_VERSION="${APP_VERSION:0:30}"
+          GRADE_LEVEL="${GRADE_LEVEL:0:30}"
+
+          echo "Date: $DATE | User: $USER_ID | Version: $APP_VERSION | Niveau: $GRADE_LEVEL"
+          echo "Jours actifs (30j): $DAYS_ACTIVE_LAST_30 | first_seen: $FIRST_SEEN | last_seen: $LAST_SEEN"
 
           USER_OBJ=$(jq -n \
-            --arg city              "$CITY" \
-            --arg region            "$REGION" \
-            --arg device_model      "$DEVICE_MODEL" \
+            --arg city                "$CITY" \
+            --arg region              "$REGION" \
+            --arg device_model        "$DEVICE_MODEL" \
             --arg device_manufacturer "$DEVICE_MANUFACTURER" \
-            --argjson android_api   "$ANDROID_API" \
-            --argjson total         "$TOTAL_AI_CREDITS" \
-            --argjson weekly        "$WEEKLY_AI_CREDITS" \
-            --argjson monthly       "$MONTHLY_AI_CREDITS" \
+            --arg app_version         "$APP_VERSION" \
+            --arg first_seen          "$FIRST_SEEN" \
+            --arg last_seen           "$LAST_SEEN" \
+            --arg grade_level         "$GRADE_LEVEL" \
+            --argjson android_api     "$ANDROID_API" \
+            --argjson total           "$TOTAL_AI_CREDITS" \
+            --argjson weekly          "$WEEKLY_AI_CREDITS" \
+            --argjson monthly         "$MONTHLY_AI_CREDITS" \
+            --argjson days_active     "$DAYS_ACTIVE_LAST_30" \
             '{
               city: $city,
               region: $region,
               device_model: $device_model,
               device_manufacturer: $device_manufacturer,
               android_api: $android_api,
+              app_version: $app_version,
+              first_seen: $first_seen,
+              last_seen: $last_seen,
+              days_active_last_30: $days_active,
+              grade_level: $grade_level,
               total_ai_credits: $total,
               weekly_ai_credits: $weekly,
               monthly_ai_credits: $monthly
@@ -71,15 +113,16 @@ jobs:
               "$FILE" > temp.json && mv temp.json "$FILE"
           fi
 
-          echo "Contenu mis à jour du fichier $FILE:"
-          cat "$FILE"
+          echo "Fichier $FILE mis à jour."
 
       - name: Commit and push changes
-        run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
-          git add stats.json
-          git commit -m "Stats · ${{ github.event.client_payload.date }} · ${{ github.event.client_payload.user_id }}" || echo "Rien à committer"
-          git push origin main
         env:
-          TOKEN: ${{ secrets.TOKEN }}
+          DATE: ${{ github.event.client_payload.date }}
+          USER_ID: ${{ github.event.client_payload.user_id }}
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add stats.json
+          git commit -m "Stats · ${DATE} · ${USER_ID}" || echo "Rien à committer"
+          git pull --rebase origin main
+          git push origin main
