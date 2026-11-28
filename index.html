@@ -1083,7 +1083,7 @@
     }
 
     // ── Carte des villes ─────────────────────────────────
-    const GEOCODE_CACHE_KEY = 'pronext_geocode_cache_v1';
+    const GEOCODE_CACHE_KEY = 'pronext_geocode_cache_v2';
 
     function loadGeocodeCache() {
         try { return JSON.parse(localStorage.getItem(GEOCODE_CACHE_KEY)) || {}; }
@@ -1094,16 +1094,23 @@
     }
 
     // Géocodage via Nominatim (OpenStreetMap), 1 req/s max
+    // polygon_geojson=1 renvoie aussi le contour de la ville
     function geocodeCity(city, cache) {
         const key = city.toLowerCase().trim();
         if (cache[key]) return Promise.resolve(cache[key]);
-        const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&country=France&city='
+        const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&country=France&polygon_geojson=1&city='
             + encodeURIComponent(city);
         return fetch(url, { headers: { 'Accept-Language': 'fr' } })
             .then(r => r.json())
             .then(res => {
                 let coords = null;
-                if (res && res.length) coords = { lat: parseFloat(res[0].lat), lon: parseFloat(res[0].lon) };
+                if (res && res.length) {
+                    coords = {
+                        lat: parseFloat(res[0].lat),
+                        lon: parseFloat(res[0].lon),
+                        geojson: res[0].geojson || null
+                    };
+                }
                 cache[key] = coords;
                 saveGeocodeCache(cache);
                 return coords;
@@ -1145,15 +1152,31 @@
                     pending--;
                     if (coords) {
                         const radius = 8 + Math.sqrt(count / maxCount) * 18;
-                        L.circleMarker([coords.lat, coords.lon], {
-                            radius,
-                            color: '#1D9E75',
-                            weight: 2,
-                            fillColor: '#1D9E75',
-                            fillOpacity: 0.35
-                        }).addTo(map)
-                          .bindPopup(`<div class="map-popup-name">${name}</div><div class="map-popup-count">${count} utilisateur${count > 1 ? 's' : ''} unique${count > 1 ? 's' : ''}</div>`);
-                        bounds.push([coords.lat, coords.lon]);
+                        const popup = `<div class="map-popup-name">${name}</div><div class="map-popup-count">${count} utilisateur${count > 1 ? 's' : ''} unique${count > 1 ? 's' : ''}</div>`;
+
+                        if (coords.geojson) {
+                            // Contour de la ville, teinté selon le nombre d'utilisateurs
+                            const layer = L.geoJSON(coords.geojson, {
+                                style: {
+                                    color: '#1D9E75',
+                                    weight: 2,
+                                    fillColor: '#1D9E75',
+                                    fillOpacity: 0.15 + 0.45 * (count / maxCount)
+                                }
+                            }).addTo(map);
+                            layer.bindPopup(popup);
+                            layer.eachLayer(l => bounds.push(l.getBounds()));
+                        } else {
+                            // Repli : cercle si pas de contour dispo
+                            L.circleMarker([coords.lat, coords.lon], {
+                                radius,
+                                color: '#1D9E75',
+                                weight: 2,
+                                fillColor: '#1D9E75',
+                                fillOpacity: 0.35
+                            }).addTo(map).bindPopup(popup);
+                            bounds.push([coords.lat, coords.lon]);
+                        }
                     }
                     if (pending === 0) {
                         loadingEl.style.display = 'none';
