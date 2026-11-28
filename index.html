@@ -726,9 +726,11 @@
             );
             buildStats();
             buildCharts();
-            buildCityMap();
             document.getElementById('loading').style.display = 'none';
             document.getElementById('content').style.display = 'block';
+            // La carte doit être initialisée APRÈS l'affichage du contenu,
+            // sinon Leaflet calcule une taille nulle et casse les tuiles/points.
+            buildCityMap();
         })
         .catch(err => {
             document.getElementById('loading').innerHTML =
@@ -1155,8 +1157,13 @@
                     }
                     if (pending === 0) {
                         loadingEl.style.display = 'none';
-                        if (bounds.length) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 10 });
-                        else loadingEl.textContent = 'Villes non localisées';
+                        if (bounds.length) {
+                            map.fitBounds(bounds, { padding: [40, 40], maxZoom: 10 });
+                            setTimeout(() => map.invalidateSize(), 150);
+                        } else {
+                            loadingEl.textContent = 'Villes non localisées';
+                            loadingEl.style.display = 'flex';
+                        }
                     }
                 });
             }, i * 1100);
