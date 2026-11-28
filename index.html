@@ -6,6 +6,8 @@
     <title>Pronext — Analytics</title>
     <meta name="theme-color" content="#2E7D5A">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -283,6 +285,27 @@
 
         .chart-wrap-sm { height: 220px; position: relative; }
 
+        /* ── Map card ── */
+        .map-wrap {
+            height: 380px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 16px;
+            position: relative;
+            z-index: 0;
+            border: 1px solid var(--border);
+        }
+        .map-loading {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; color: var(--text-3); font-weight: 600;
+            background: var(--bg);
+        }
+        .leaflet-popup-content-wrapper { border-radius: 12px; }
+        .leaflet-popup-content { font-family: 'Nunito Sans', sans-serif; font-size: 13px; margin: 10px 14px; }
+        .map-popup-name { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; }
+        .map-popup-count { color: #78716c; }
+
         /* ── Top lists ── */
         .top-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 
@@ -382,6 +405,7 @@
             .chart-wrap { height: 220px; }
             .age-divider { display: none; }
             .credits-card { grid-template-columns: 1fr 1fr; }
+            .map-wrap { height: 280px; }
         }
 
         #content { opacity: 0; animation: fadeIn 0.35s ease 0.05s forwards; }
@@ -560,6 +584,19 @@
         <!-- ── Géographie ── -->
         <div class="section-title">Géographie</div>
 
+        <div class="chart-card">
+            <div class="chart-header">
+                <div>
+                    <div class="chart-title">Carte des utilisateurs</div>
+                    <div class="chart-sub">Villes d'utilisation · taille du cercle = nombre d'utilisateurs uniques</div>
+                </div>
+            </div>
+            <div class="map-wrap">
+                <div id="cityMap" style="height:100%;"></div>
+                <div class="map-loading" id="mapLoading">Localisation des villes…</div>
+            </div>
+        </div>
+
         <div class="charts-row">
             <div class="chart-card-sm">
                 <div class="chart-title">Top villes</div>
@@ -613,7 +650,7 @@
             <div class="footer-dot"></div>
             <div>
                 <div class="footer-title">Données 100% anonymes</div>
-                <div class="footer-body">Ce tableau de bord affiche uniquement des statistiques d'utilisation anonymes de Pronext. Aucune donnée personnelle (nom, email, identifiants Pronote…) n'est collectée ni stockée. Votre vie privée est respectée.</div>
+                <div class="footer-body">Ce tableau de bord affiche uniquement des statististiques d'utilisation anonymes de Pronext. Aucune donnée personnelle (nom, email, identifiants Pronote…) n'est collectée ni stockée. Seule la ville est affichée, jamais de position précise. Votre vie privée est respectée.</div>
             </div>
         </footer>
 
@@ -689,6 +726,7 @@
             );
             buildStats();
             buildCharts();
+            buildCityMap();
             document.getElementById('loading').style.display = 'none';
             document.getElementById('content').style.display = 'block';
         })
@@ -824,6 +862,7 @@
         // ── Geo lists ─────────────────────────────────────
         buildTopList('topCities', cityCount, 'teal-bar');
         window._regionData = regionCount;
+        window._cityData   = cityCount;
 
         // ── Device lists ──────────────────────────────────
         buildTopList('topManufacturers', manuCount, 'blue-bar');
@@ -1038,6 +1077,90 @@
                 },
                 interaction: { intersect: false, mode: 'index' }
             }
+        });
+    }
+
+    // ── Carte des villes ─────────────────────────────────
+    const GEOCODE_CACHE_KEY = 'pronext_geocode_cache_v1';
+
+    function loadGeocodeCache() {
+        try { return JSON.parse(localStorage.getItem(GEOCODE_CACHE_KEY)) || {}; }
+        catch { return {}; }
+    }
+    function saveGeocodeCache(cache) {
+        try { localStorage.setItem(GEOCODE_CACHE_KEY, JSON.stringify(cache)); } catch {}
+    }
+
+    // Géocodage via Nominatim (OpenStreetMap), 1 req/s max
+    function geocodeCity(city, cache) {
+        const key = city.toLowerCase().trim();
+        if (cache[key]) return Promise.resolve(cache[key]);
+        const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&country=France&city='
+            + encodeURIComponent(city);
+        return fetch(url, { headers: { 'Accept-Language': 'fr' } })
+            .then(r => r.json())
+            .then(res => {
+                let coords = null;
+                if (res && res.length) coords = { lat: parseFloat(res[0].lat), lon: parseFloat(res[0].lon) };
+                cache[key] = coords;
+                saveGeocodeCache(cache);
+                return coords;
+            })
+            .catch(() => null);
+    }
+
+    function buildCityMap() {
+        const cityData = window._cityData || {};
+        const cities = Object.entries(cityData)
+            .map(([k, v]) => [k, v instanceof Set ? v.size : v])
+            .filter(([name]) => name !== 'Inconnue')
+            .sort((a, b) => b[1] - a[1]);
+
+        const mapEl = document.getElementById('cityMap');
+        const loadingEl = document.getElementById('mapLoading');
+        if (!cities.length) {
+            loadingEl.textContent = 'Aucune ville à afficher';
+            return;
+        }
+
+        const map = L.map(mapEl, { scrollWheelZoom: false }).setView([46.6, 2.4], 5);
+        L.tileLayer(isDark
+            ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+            : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+            maxZoom: 18
+        }).addTo(map);
+
+        const cache = loadGeocodeCache();
+        const maxCount = cities[0][1];
+        const bounds = [];
+        let pending = 0;
+
+        // Requêtes espacées de 1,1 s (règle Nominatim)
+        cities.forEach(([name, count], i) => {
+            pending++;
+            setTimeout(() => {
+                geocodeCity(name, cache).then(coords => {
+                    pending--;
+                    if (coords) {
+                        const radius = 8 + Math.sqrt(count / maxCount) * 18;
+                        L.circleMarker([coords.lat, coords.lon], {
+                            radius,
+                            color: '#1D9E75',
+                            weight: 2,
+                            fillColor: '#1D9E75',
+                            fillOpacity: 0.35
+                        }).addTo(map)
+                          .bindPopup(`<div class="map-popup-name">${name}</div><div class="map-popup-count">${count} utilisateur${count > 1 ? 's' : ''} unique${count > 1 ? 's' : ''}</div>`);
+                        bounds.push([coords.lat, coords.lon]);
+                    }
+                    if (pending === 0) {
+                        loadingEl.style.display = 'none';
+                        if (bounds.length) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 10 });
+                        else loadingEl.textContent = 'Villes non localisées';
+                    }
+                });
+            }, i * 1100);
         });
     }
 
