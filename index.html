@@ -588,7 +588,7 @@
             <div class="chart-header">
                 <div>
                     <div class="chart-title">Carte des utilisateurs</div>
-                    <div class="chart-sub">Villes d'utilisation · taille du cercle = nombre d'utilisateurs uniques</div>
+                    <div class="chart-sub">Contour des villes · couleur type heatmap = nombre d'utilisateurs uniques (vert → rouge)</div>
                 </div>
             </div>
             <div class="map-wrap">
@@ -1144,6 +1144,23 @@
         const bounds = [];
         let pending = 0;
 
+        // Échelle "heatmap" : vert → jaune → orange → rouge
+        function heatColor(t) { // t = 0..1
+            const stops = [
+                [0.0,  [ 29, 158, 117]],  // vert
+                [0.35, [250, 210,  60]],  // jaune
+                [0.7,  [240, 130,  40]],  // orange
+                [1.0,  [215,  55,  35]]   // rouge
+            ];
+            let a = stops[0], b = stops[stops.length - 1];
+            for (let i = 0; i < stops.length - 1; i++) {
+                if (t >= stops[i][0] && t <= stops[i + 1][0]) { a = stops[i]; b = stops[i + 1]; break; }
+            }
+            const f = (t - a[0]) / (b[0] - a[0] || 1);
+            const c = a[1].map((v, i) => Math.round(v + (b[1][i] - v) * f));
+            return `rgb(${c[0]},${c[1]},${c[2]})`;
+        }
+
         // Requêtes espacées de 1,1 s (règle Nominatim)
         cities.forEach(([name, count], i) => {
             pending++;
@@ -1155,13 +1172,15 @@
                         const popup = `<div class="map-popup-name">${name}</div><div class="map-popup-count">${count} utilisateur${count > 1 ? 's' : ''} unique${count > 1 ? 's' : ''}</div>`;
 
                         if (coords.geojson) {
-                            // Contour de la ville, teinté selon le nombre d'utilisateurs
+                            // Contour de la ville, couleur "heatmap" selon le nombre d'utilisateurs
+                            const t = maxCount > 0 ? count / maxCount : 0;
+                            const color = heatColor(t);
                             const layer = L.geoJSON(coords.geojson, {
                                 style: {
-                                    color: '#1D9E75',
+                                    color,
                                     weight: 2,
-                                    fillColor: '#1D9E75',
-                                    fillOpacity: 0.15 + 0.45 * (count / maxCount)
+                                    fillColor: color,
+                                    fillOpacity: 0.25 + 0.4 * t
                                 }
                             }).addTo(map);
                             layer.bindPopup(popup);
@@ -1170,9 +1189,9 @@
                             // Repli : cercle si pas de contour dispo
                             L.circleMarker([coords.lat, coords.lon], {
                                 radius,
-                                color: '#1D9E75',
+                                color: heatColor(maxCount > 0 ? count / maxCount : 0),
                                 weight: 2,
-                                fillColor: '#1D9E75',
+                                fillColor: heatColor(maxCount > 0 ? count / maxCount : 0),
                                 fillOpacity: 0.35
                             }).addTo(map).bindPopup(popup);
                             bounds.push([coords.lat, coords.lon]);
