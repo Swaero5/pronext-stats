@@ -96,6 +96,14 @@ td{padding:9px 6px;border-top:1px solid var(--border)}.tag{background:var(--cora
 .loading-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50vh;gap:16px}
 .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--teal-mid);border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.frow{display:flex;gap:6px;flex-wrap:wrap}
+.rep{border-top:1px solid var(--border);padding:12px 0}
+.rep summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}
+.rep .meta{color:var(--text-3);font-size:12px;font-weight:600;margin-left:auto}
+.rep h4{margin:12px 0 4px;font:800 11px Nunito,sans-serif;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em}
+.rep pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:12px;padding:12px;font:12px/1.5 ui-monospace,Menlo,monospace;max-height:240px;overflow:auto;margin:0}
+.ucom{background:var(--blue-fill);color:var(--blue-dark);border-radius:12px;padding:10px 14px;margin-top:8px;font-weight:600}
+.tag.ok{background:var(--green-fill);color:var(--green-dark)}.tag.warn{background:var(--amber-fill);color:var(--amber-dark)}
 #content{opacity:0;animation:fadeIn .35s ease .05s forwards}@keyframes fadeIn{to{opacity:1}}
 @media(max-width:680px){.page{padding:24px 14px 60px}.cards-grid{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.chart-wrap{height:230px}.age-divider{display:none}.map-wrap{height:280px}.card-value{font-size:30px}}
 </style>
@@ -109,7 +117,6 @@ td{padding:9px 6px;border-top:1px solid var(--border)}.tag{background:var(--cora
   <div class="brand"><div class="brand-icon"><img src="logo-pronext.png" alt="Pronext"></div>
     <div><div class="brand-name">Pronext</div><div class="brand-sub">Tableau de bord · Statistiques d'utilisation</div></div></div>
   <div class="head-right">
-    <select id="gradeSel" onchange="state.grade=this.value;render()" aria-label="Filtrer par classe"></select>
     <div class="pill" id="headerDate">—</div>
   </div>
 </header>
@@ -121,30 +128,16 @@ td{padding:9px 6px;border-top:1px solid var(--border)}.tag{background:var(--cora
   <div class="age-fields">
     <div><div class="age-fl">Lancée le</div><div class="age-fv" id="firstDate">—</div></div>
     <div><div class="age-fl">Dernière activité</div><div class="age-fv" id="lastDate">—</div></div>
-    <div><div class="age-fl">Segment affiché</div><div class="age-fv" id="segLabel">—</div></div>
   </div>
 </div>
 
 <div class="section-title">Utilisation</div>
 <div class="cards-grid" id="kpis"></div>
 
-<div class="chart-card" id="goals"></div>
-
 <div class="chart-card">
   <div class="chart-header"><div><div class="chart-title">Activité quotidienne</div><div class="chart-sub">Nouveaux utilisateurs et utilisateurs récurrents, par jour</div></div>
     <div class="period-row" data-k="p1"></div></div>
   <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
-</div>
-
-<div class="row2">
-  <div class="chart-card">
-    <div class="chart-title">Croissance cumulée</div><div class="chart-sub">Total d'utilisateurs depuis le lancement</div>
-    <div class="chart-wrap-sm"><canvas id="cumChart"></canvas></div>
-  </div>
-  <div class="chart-card">
-    <div class="chart-title">Rétention</div><div class="chart-sub">% d'utilisateurs actifs N jours après leur 1ère visite</div>
-    <div class="chart-wrap-sm"><canvas id="retChart"></canvas></div>
-  </div>
 </div>
 
 <div class="section-title">Engagement</div>
@@ -154,21 +147,13 @@ td{padding:9px 6px;border-top:1px solid var(--border)}.tag{background:var(--cora
     <div class="chart-wrap-sm"><canvas id="freqChart"></canvas></div>
   </div>
   <div class="chart-card">
-    <div class="chart-title">Utilisateurs qui décrochent</div><div class="chart-sub">Inactifs depuis 5 jours ou plus (anonymisés)</div>
-    <div class="tbl-scroll" id="churn"></div>
-  </div>
-</div>
-
-<div class="section-title">Classes</div>
-<div class="row2">
-  <div class="chart-card">
-    <div class="chart-title">Niveaux de classe</div><div class="chart-sub">Répartition des utilisateurs (tous segments)</div>
+    <div class="chart-title">Niveaux de classe</div><div class="chart-sub">Répartition des utilisateurs</div>
     <div class="chart-wrap-sm"><canvas id="gradeChart"></canvas></div>
   </div>
-  <div class="chart-card">
-    <div class="chart-title">Utilisateurs actifs par classe</div><div class="chart-sub">Dernière semaine, par jour</div>
-    <div class="chart-wrap-sm"><canvas id="gradeDayChart"></canvas></div>
-  </div>
+</div>
+<div class="chart-card">
+  <div class="chart-title">Utilisateurs actifs par classe</div><div class="chart-sub">7 derniers jours</div>
+  <div class="chart-wrap-sm"><canvas id="gradeDayChart"></canvas></div>
 </div>
 
 <div class="section-title">Crédits IA</div>
@@ -178,12 +163,6 @@ td{padding:9px 6px;border-top:1px solid var(--border)}.tag{background:var(--cora
     <div class="period-row" data-k="p3"></div></div>
   <div class="chart-wrap"><canvas id="creditsChart"></canvas></div>
 </div>
-<div class="row3">
-  <div class="chart-card-sm"><div class="chart-title">Par classe</div><div class="chart-sub">Crédits cumulés</div><div class="top-list" id="crGrade"></div></div>
-  <div class="chart-card-sm"><div class="chart-title">Par ville</div><div class="chart-sub">Crédits cumulés</div><div class="top-list" id="crCity"></div></div>
-  <div class="chart-card-sm"><div class="chart-title">Par fabricant</div><div class="chart-sub">Crédits cumulés</div><div class="top-list" id="crManu"></div></div>
-</div>
-
 <div class="section-title">Géographie</div>
 <div class="chart-card">
   <div class="chart-title">Carte des utilisateurs</div>
@@ -205,6 +184,23 @@ td{padding:9px 6px;border-top:1px solid var(--border)}.tag{background:var(--cora
   <div class="chart-card-sm"><div class="chart-title">Versions Android</div><div class="chart-sub">Niveaux d'API</div><div class="api-pills" id="apiPills"></div></div>
 </div>
 
+<div class="section-title">Rapports utilisateurs</div>
+<div class="cards-grid" id="repKpis"><div class="chart-sub">Chargement des rapports…</div></div>
+<div class="chart-card">
+  <div class="chart-title">Rapports par jour</div><div class="chart-sub">Réussis et en erreur</div>
+  <div class="chart-wrap-sm"><canvas id="repChart"></canvas></div>
+</div>
+<div class="row3">
+  <div class="chart-card-sm"><div class="chart-title">Fonctionnalités</div><div class="chart-sub">Stratégie IA concernée</div><div class="top-list" id="repStrat"></div></div>
+  <div class="chart-card-sm"><div class="chart-title">Types d'erreurs</div><div class="chart-sub">Classées automatiquement</div><div class="top-list" id="repErr"></div></div>
+  <div class="chart-card-sm"><div class="chart-title">Versions de l'app</div><div class="chart-sub">Version au moment du rapport</div><div class="top-list" id="repVer"></div></div>
+</div>
+<div class="chart-card">
+  <div class="chart-header"><div><div class="chart-title">Détail des rapports</div><div class="chart-sub" id="repCount"></div></div>
+    <div class="frow" id="repFilters"></div></div>
+  <div id="repList"></div>
+</div>
+
 <footer class="footer"><div class="footer-dot"></div><div>
   <div class="footer-title">Données 100% anonymes</div>
   <div class="footer-body">Ce tableau de bord affiche uniquement des statistiques d'utilisation anonymes de Pronext. Aucune donnée personnelle (nom, email, identifiants Pronote…) n'est collectée ni stockée. Seule la ville est affichée, jamais de position précise. Votre vie privée est respectée.</div></div></footer>
@@ -212,8 +208,6 @@ td{padding:9px 6px;border-top:1px solid var(--border)}.tag{background:var(--cora
 
 <script>
 const DATA_URL='https://raw.githubusercontent.com/Swaero5/pronext-stats/main/stats.json';
-const GOALS={users:50,credits:500};          // ← objectifs à modifier ici
-const INACTIVE_DAYS=5;                        // seuil "décroche"
 const isDark=matchMedia('(prefers-color-scheme: dark)').matches;
 const C={teal:'#1D9E75',purple:'#7F77DD',blue:'#378ADD',amber:'#BA7517',coral:'#D85A30',green:'#639922'};
 const dim=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
@@ -222,7 +216,7 @@ const GRID=isDark?'rgba(255,255,255,.05)':'rgba(0,0,0,.05)',TICK=isDark?'#57534e
 const API_NAMES={37:'Android 17',36:'Android 16',35:'Android 15',34:'Android 14',33:'Android 13',32:'Android 12.1',31:'Android 12',30:'Android 11',29:'Android 10',28:'Android 9',27:'Android 8.1',26:'Android 8.0',25:'Android 7.1',24:'Android 7.0'};
 Chart.defaults.font.family="'Nunito Sans',system-ui,sans-serif";
 
-let RAW=[],PROF={},state={grade:'all',p1:30,p3:30},charts={},map=null;
+let RAW=[],PROF={},state={p1:30,p3:30},charts={},map=null;
 const iso=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
 const fmt=s=>{const[y,m,d]=s.split('-');return`${d}/${m}/${y}`};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -238,8 +232,6 @@ fetch(DATA_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.sta
     const p=PROF[uid]=Object.assign(PROF[uid]||{_first:d,_days:0},v);
     p._last=d;p._days++;p._lastRec=v.last_seen||v.last_activity||d;
   }));
-  const grades=[...new Set(Object.keys(PROF).map(gradeOf))].sort();
-  document.getElementById('gradeSel').innerHTML='<option value="all">Toutes les classes</option>'+grades.map(g=>`<option>${esc(g)}</option>`).join('');
   document.querySelectorAll('.period-row').forEach(r=>{
     const k=r.dataset.k;
     r.innerHTML=[[7,'7 jours'],[30,'30 jours'],['all','Tout']].map(([n,l])=>`<button class="period-btn${n===30?' active':''}" onclick="setP('${k}','${n}',this)">${l}</button>`).join('');
@@ -247,6 +239,7 @@ fetch(DATA_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.sta
   document.getElementById('loading').style.display='none';
   document.getElementById('content').style.display='block';
   render();
+  loadReports();
 }).catch(e=>{document.getElementById('loading').innerHTML=`<div style="background:#fee2e2;border-radius:16px;padding:20px 24px;max-width:400px;text-align:center"><b style="color:#991b1b">Erreur de chargement</b><div style="font-size:13px;color:#b91c1c;margin-top:6px">${esc(e.message)}</div></div>`;console.error(e)});
 
 function setP(k,n,btn){state[k]=n==='all'?'all':+n;btn.parentNode.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render(true)}
@@ -272,8 +265,7 @@ function topList(id,map,cls,suffix=''){
 const inc=(o,k,u)=>(o[k]=o[k]||new Set()).add(u);
 
 function render(chartsOnly){
-  const g=state.grade;
-  const recs=g==='all'?RAW:RAW.filter(r=>gradeOf(r.uid)===g);
+  const recs=RAW;
   const uids=[...new Set(recs.map(r=>r.uid))];
   const dates=[...new Set(recs.map(r=>r.d))].sort();
   const today=iso(0);
@@ -287,8 +279,6 @@ function render(chartsOnly){
   const act=dates.map(d=>byDay[d].size);
   const nw=dates.map(d=>[...byDay[d]].filter(u=>first[u]===d).length);
   const ret=act.map((a,i)=>a-nw[i]);
-  // cumul
-  const cum=dates.map(d=>uids.filter(u=>first[u]<=d).length);
   // crédits / jour (écart du cumul par utilisateur)
   const prevTot={},credDay=dates.map(()=>0),idx=Object.fromEntries(dates.map((d,i)=>[d,i]));
   recs.forEach(r=>{const t=r.v.total_ai_credits??0,p=prevTot[r.uid]??0;credDay[idx[r.d]]+=Math.max(0,t-p);prevTot[r.uid]=t});
@@ -311,7 +301,6 @@ function render(chartsOnly){
   document.getElementById('firstDate').textContent=fmt(RAW[0].d);
   const lastD=RAW[RAW.length-1].d,since=Math.floor((dayMs(today)-dayMs(lastD))/864e5);
   document.getElementById('lastDate').textContent=fmt(lastD)+(since?` (il y a ${since} j)`:' (aujourd\'hui)');
-  document.getElementById('segLabel').textContent=g==='all'?'Toutes classes':g;
   document.getElementById('headerDate').textContent='Mis à jour le '+new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
 
   // KPI
@@ -325,9 +314,6 @@ function render(chartsOnly){
   ];
   document.getElementById('kpis').innerHTML=cards.map(([c,i,l,v,s,b])=>`<div class="stat-card ${c}"><div class="card-icon"><span class="material-symbols-rounded">${i}</span></div><div class="card-label">${l}</div><div class="card-value">${v}</div><div class="card-sub">${s}</div>${b}</div>`).join('');
 
-  // objectifs
-  const goal=(l,v,t,col)=>{const p=Math.min(100,Math.round(v/t*100));return`<div class="goal"><div class="goal-head"><span>${l}</span><span>${num(v)} / ${num(t)} · ${p}%</span></div><div class="goal-track"><div class="goal-fill" style="width:${p}%;background:${col}"></div></div></div>`};
-  document.getElementById('goals').innerHTML=`<div class="chart-title">Objectifs</div>`+goal('Utilisateurs',uids.length,GOALS.users,C.teal)+goal('Crédits IA cumulés',totalCr,GOALS.credits,C.purple);
 
   // crédits
   const cm=[['Cette semaine',num(c7),'crédits · 7 derniers jours',arrow(c7,c7p)],['Ce mois-ci',num(c30),'crédits · 30 derniers jours',''],['Total cumulé',num(totalCr),'depuis le lancement',''],
@@ -341,19 +327,10 @@ function render(chartsOnly){
   topList('topManu',by(p=>p.device_manufacturer||'Inconnu'),'blue-bar');
   topList('topModels',by(p=>p.device_model||'Inconnu'),'amber-bar');
   topList('topVer',by(p=>p.app_version?'v'+p.app_version:'Inconnue'),'green-bar');
-  topList('crGrade',by(p=>p.grade_level||'Inconnue',1),'purple-bar',' cr.');
-  topList('crCity',by(p=>p.city||'Inconnue',1),'coral-bar',' cr.');
-  topList('crManu',by(p=>p.device_manufacturer||'Inconnu',1),'amber-bar',' cr.');
 
   // Android pills
   const api={};uids.forEach(u=>{const a=PROF[u].android_api;if(a)inc(api,String(a),u)});
   document.getElementById('apiPills').innerHTML=Object.entries(api).sort((a,b)=>b[0]-a[0]).map(([a,s],i)=>`<div class="api-pill"><div class="api-pill-dot" style="background:${dim(PAL[i%PAL.length],.85)}"></div>${API_NAMES[a]?API_NAMES[a]+' (API '+a+')':'API '+a}<span class="api-pill-pct">${Math.round(s.size/uids.length*100)}% · ${s.size}</span></div>`).join('')||'<span style="color:var(--text-3)">Aucune donnée</span>';
-
-  // décrocheurs
-  const lost=uids.filter(u=>(dayMs(today)-dayMs(PROF[u]._last))/864e5>=INACTIVE_DAYS&&PROF[u]._days>=2)
-    .sort((a,b)=>PROF[b]._last<PROF[a]._last?-1:1).slice(0,8);
-  const fl=u=>{const r=PROF[u]._lastRec;const dt=/T|^\d{10,}/.test(String(r))?new Date(isNaN(r)?r:+r*(r<1e12?1000:1)):null;return dt&&!isNaN(dt)?dt.toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):fmt(PROF[u]._last)};
-  document.getElementById('churn').innerHTML=lost.length?`<table><tr><th>ID</th><th>Classe</th><th>Dernière activité</th><th>Inactif</th></tr>${lost.map(u=>`<tr><td>${esc(u.slice(0,6))}</td><td>${esc(gradeOf(u))}</td><td>${fl(u)}</td><td><span class="tag">${Math.floor((dayMs(today)-dayMs(PROF[u]._last))/864e5)} j</span></td></tr>`).join('')}</table>`:'<div style="color:var(--text-3);padding:16px 0">Personne ne décroche 🎉</div>';
 
   // graphiques
   const cut=(a,k)=>{const n=state[k]==='all'?0:Math.max(0,a.length-state[k]);return a.slice(n)};
@@ -363,11 +340,6 @@ function render(chartsOnly){
   mk('creditsChart',{type:'bar',data:{labels:cut(dates,'p3'),datasets:[{data:cut(credDay,'p3'),backgroundColor:dim(C.purple,.7),borderRadius:6}]},options:baseOpt(false)});
   if(chartsOnly)return;
 
-  mk('cumChart',{type:'line',data:{labels:dates,datasets:[{data:cum,borderColor:C.blue,backgroundColor:dim(C.blue,.15),fill:true,tension:.3,pointRadius:0}]},options:baseOpt(false)});
-  const elig=Array(15).fill(0),hit=Array(15).fill(0);
-  uids.forEach(u=>{for(let k=0;k<=14;k++){const t=new Date(dayMs(first[u])+k*864e5).toISOString().slice(0,10);if(t>today)break;elig[k]++;if(udates[u].has(t))hit[k]++}});
-  const ro=baseOpt(false);ro.scales.y.max=100;
-  mk('retChart',{type:'line',data:{labels:elig.map((_,k)=>'J'+k),datasets:[{data:elig.map((e,k)=>e?Math.round(hit[k]/e*100):null),borderColor:C.amber,backgroundColor:dim(C.amber,.15),fill:true,tension:.3}]},options:ro});
   const fb=[0,0,0];freqs.forEach(f=>fb[f<=1?0:f<=5?1:2]++);
   const donut=(id,l,d,cols)=>mk(id,{type:'doughnut',data:{labels:l,datasets:[{data:d,backgroundColor:cols,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'right',labels:{usePointStyle:true,boxWidth:8,color:TICK}},tooltip:tip}}});
   donut('freqChart',['1 jour','2–5 jours','6+ jours'],fb,[dim(C.coral,.8),dim(C.amber,.8),dim(C.teal,.9)]);
@@ -379,6 +351,70 @@ function render(chartsOnly){
   mk('gradeDayChart',{type:'bar',data:{labels:d7,datasets:ge.slice(0,6).map(([gr],i)=>({label:gr,backgroundColor:dim(PAL[i%PAL.length],.85),borderRadius:4,
     data:d7.map(d=>new Set(RAW.filter(r=>r.d===d&&gradeOf(r.uid)===gr).map(r=>r.uid)).size)}))},options:baseOpt(true,true)});
   buildMap(by(p=>p.city||'Inconnue'));
+}
+
+// ── Rapports ──
+const REP_URL='https://raw.githubusercontent.com/Swaero5/pronext-stats/refs/heads/main/reports.json';
+let REPS=[],repF='all';
+const FILTERS=[['all','Tous'],['err','Erreurs'],['com','Commentaires'],['ano','Anomalies']];
+const userCom=r=>r.comment&&!/\n\tat |^[\w$]+(\.[\w$]+)+(Exception|Error)/.test(r.comment)?r.comment.trim():'';
+const errKind=r=>{if(!r.is_error)return null;const t=((r.response||'')+' '+(r.comment||'')).toLowerCase();
+  if(/503|high demand|unavailable/.test(t))return'Modèle surchargé (503)';
+  if(/timeout/.test(t))return'Délai dépassé (timeout)';
+  if(/limite de requ|429|quota/.test(t))return'Limite de requêtes';
+  return'Autre erreur'};
+const verOf=r=>(/App Version:\s*([\w.\-]+)/.exec(r.render_info||'')||[])[1]||null;
+const anomaly=r=>/ÉCHÉANCE : Dans -\d+ jours/.test(r.prompt||'')?'Échéance négative dans le prompt':null;
+const fdt=d=>fmt(d.slice(0,10))+' '+d.slice(11,16);
+const trunc=(t,n)=>{t=String(t||'');return esc(t.length>n?t.slice(0,n)+'\n… ('+(t.length-n)+' caractères de plus)':t)};
+
+function loadReports(){
+  fetch(REP_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{
+    REPS=(Array.isArray(d)?d:Object.values(d)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    document.getElementById('repFilters').innerHTML=FILTERS.map(([k,l])=>`<button class="period-btn${k==='all'?' active':''}" onclick="setRepF('${k}',this)">${l}</button>`).join('');
+    renderReports();
+  }).catch(e=>{document.getElementById('repKpis').innerHTML=`<div class="chart-sub">Rapports indisponibles (${esc(e.message)})</div>`;console.error(e)});
+}
+function setRepF(k,btn){repF=k;btn.parentNode.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderRepList()}
+function renderReports(){
+  const n=REPS.length,errs=REPS.filter(r=>r.is_error),coms=REPS.filter(userCom),anos=REPS.filter(anomaly);
+  const week=REPS.filter(r=>r.date.slice(0,10)>iso(7)).length;
+  const cards=[
+    ['blue','flag','Rapports',n,`${week} sur 7 jours`],
+    ['coral','error','Erreurs',errs.length,n?Math.round(errs.length/n*100)+'% des rapports':'—'],
+    ['teal','chat','Commentaires',coms.length,'écrits par les utilisateurs'],
+    ['purple','group','Rapporteurs',new Set(REPS.map(r=>r.id)).size,'utilisateurs distincts'],
+    ['amber','warning','Anomalies',anos.length,'détectées dans les prompts']
+  ];
+  document.getElementById('repKpis').innerHTML=cards.map(([c,i,l,v,s])=>`<div class="stat-card ${c}"><div class="card-icon"><span class="material-symbols-rounded">${i}</span></div><div class="card-label">${l}</div><div class="card-value">${v}</div><div class="card-sub">${s}</div></div>`).join('');
+  const days=[...new Set(REPS.map(r=>r.date.slice(0,10)))].sort();
+  const cnt=(d,e)=>REPS.filter(r=>r.date.slice(0,10)===d&&!!r.is_error===e).length;
+  mk('repChart',{type:'bar',data:{labels:days,datasets:[
+    {label:'Réussis',data:days.map(d=>cnt(d,false)),backgroundColor:dim(C.teal,.8),borderRadius:6},
+    {label:'Erreurs',data:days.map(d=>cnt(d,true)),backgroundColor:dim(C.coral,.85),borderRadius:6}]},options:baseOpt(true,true)});
+  const tally=f=>{const o={};REPS.forEach(r=>{const k=f(r);if(k)o[k]=(o[k]||0)+1});return o};
+  topList('repStrat',tally(r=>r.strategy),'blue-bar');
+  topList('repErr',tally(errKind),'coral-bar');
+  topList('repVer',tally(r=>{const v=verOf(r);return v?'v'+v:null}),'green-bar');
+  renderRepList();
+}
+function renderRepList(){
+  const f={all:()=>1,err:r=>r.is_error,com:userCom,ano:anomaly}[repF];
+  const list=REPS.filter(f);
+  document.getElementById('repCount').textContent=`${list.length} rapport${list.length>1?'s':''}${list.length>40?' · 40 plus récents affichés':''}`;
+  document.getElementById('repList').innerHTML=list.slice(0,40).map(r=>{
+    const ek=errKind(r),an=anomaly(r),uc=userCom(r);
+    return`<details class="rep"><summary>
+      <span class="tag ${r.is_error?'':'ok'}">${r.is_error?'Erreur':'OK'}</span>
+      <span>${esc(r.strategy||'—')} · ${esc(r.subject||'—')}</span>
+      ${ek?`<span class="tag warn">${esc(ek)}</span>`:''}${an?`<span class="tag warn">${esc(an)}</span>`:''}
+      <span class="meta">${esc(fdt(r.date))} · ${esc(String(r.id||'').slice(0,6))} · ${esc(verOf(r)?'v'+verOf(r):'')}</span></summary>
+      ${uc?`<div class="ucom">💬 ${esc(uc)}</div>`:''}
+      ${r.homework?`<h4>Devoir / contexte</h4><pre>${trunc(r.homework,500)}</pre>`:''}
+      <h4>Réponse</h4><pre>${trunc(r.response,1500)}</pre>
+      ${r.is_error&&r.comment&&!uc?`<h4>Trace d'erreur</h4><pre>${trunc(r.comment,800)}</pre>`:''}
+      <h4>Prompt</h4><pre>${trunc(r.prompt,1500)}</pre>
+      <h4>Rendu</h4><pre>${trunc(r.render_info,300)}</pre></details>`}).join('')||'<div style="color:var(--text-3);padding:16px 0">Aucun rapport dans cette catégorie.</div>';
 }
 
 // ── Carte ──
