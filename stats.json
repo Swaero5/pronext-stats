@@ -10,9 +10,9 @@
       "device_model": "moto e14",
       "device_manufacturer": "motorola",
       "android_api": 34,
-      "total_ai_credits": 1,
-      "weekly_ai_credits": 1,
-      "monthly_ai_credits": 1
+      "total_ai_credits": 0,
+      "weekly_ai_credits": 0,
+      "monthly_ai_credits": 0
     },
     "c8b35bd90222eef4": {
       "city": "Nantes",
