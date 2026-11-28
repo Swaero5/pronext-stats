@@ -48,6 +48,21 @@
       "total_ai_credits": 0,
       "weekly_ai_credits": 0,
       "monthly_ai_credits": 0
+    },
+    "19f1b8ca-f50c-4b7d-9a28-7e3273b93608": {
+      "city": "Coueron",
+      "region": "Pays de la Loire",
+      "device_model": "SM-A035G",
+      "device_manufacturer": "samsung",
+      "android_api": 33,
+      "app_version": "1.4.1",
+      "first_seen": "2026-11-28",
+      "last_seen": "2026-11-28",
+      "days_active_last_30": 1,
+      "grade_level": "TSTI2D3",
+      "total_ai_credits": 0,
+      "weekly_ai_credits": 0,
+      "monthly_ai_credits": 0
     }
   }
 }
