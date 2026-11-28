@@ -24,5 +24,18 @@
     "comment": "il n'y as aucuns cours affichés, alors que j'ai cours aujourd'hui ",
     "is_error": false,
     "success": true
+  },
+  {
+    "id": "c8b35bd90222eef4",
+    "date": "2026-11-28 16:05:16",
+    "subject": "2i2d - SIN",
+    "homework": "Relire les pages 2 à 18 du livret C++ →→ TEST prévu !",
+    "strategy": "REVISION",
+    "prompt": "Tu es un assistant pédagogique efficace et ultra-concis spécialisé dans le programme scolaire français. Tu aides un élève en études à préparer son cours de 2i2d - SIN.\nUtilise un langage naturel, pédagogique et clair. Sois bienveillant et simple dans tes explications.\n\n--- CONTEXTE DU TRAVAIL ---\n- TYPE : ÉVALUATION (Test)\n- ÉCHÉANCE : Dans -5 jours\n- OBJECTIF : Cibler les notions critiques qui tombent souvent en examen pour maximiser la note.\n- SUJET D'ÉTUDE : \"Relire les pages 2 à 18 du livret C++ →→ TEST prévu !\"\n\n--- DIRECTIVES DE RÉDACTION (STRICTES) ---\n1. COMMENCE DIRECTEMENT par le contenu. PAS de bonjour, PAS d'introduction, PAS de conclusion.\n2. FORMAT : Utilise le Markdown standard. Utilise systématiquement le **gras** pour souligner les concepts clés.\n3. RELEVANCE : Reste strictement focalisé sur le domaine littéraire\/historique\/linguistique de la matière (2i2d - SIN). N'invente PAS de données chiffrées ou mathématiques inutiles. N'utilise PAS de LaTeX ou de fractions sauf si c'est indispensable (ex: une date ou un siècle).\n4. CLARTÉ : Fais des phrases courtes et utilise des listes à puces pour la lisibilité sur mobile.\n\n--- STRUCTURE DE LA FICHE ---\n### 🟢 Les Fondamentaux\n- L'essentiel des définitions et concepts clés en **gras**.\n### 🔴 Ce qu'il faut savoir par cœur\n> Liste prioritaire : dates, formules, théorèmes ou règles indispensables.\n### 🔵 Résumé express (Spécial Test)\n- Les 3 points stratégiques à maîtriser absolument.\n\n\nUtilise les emojis 🔴, 🟢, 🔵, 🟠 uniquement au début des titres de section ###. Pas de conclusion.",
+    "response": "### 🟢 Les Fondamentaux\n- La **structure d'un programme** C++ commence toujours par la fonction principale `main()`.\n- Les **variables** stockent des données en mémoire ; il faut obligatoirement déclarer leur **type** (ex: `int` pour les entiers, `float` pour les décimaux, `bool` pour les booléens) avant de les utiliser.\n- Les **entrées\/sorties** s'utilisent avec la bibliothèque `<iostream>` via `std::cin` pour lire et `std::cout` pour afficher.\n- Les **structures conditionnelles** (`if`, `else`, `switch`) permettent d'orienter l'exécution du code selon des choix logiques.\n- Les **boucles** (`for`, `while`, `do-while`) automatisent la répétition d'actions tant qu'une condition est vraie.\n\n### 🔴 Ce qu'il faut savoir par cœur\n> - La syntaxe d'une instruction se termine toujours par un point-virgule `;`.\n> - Pour afficher un retour à la ligne, on utilise `std::endl` ou le caractère d'échappement `\\n`.\n> - La structure d'une boucle `for` s'écrit : `for(initialisation; condition; incrémentation)`.\n> - Une variable déclarée dans une fonction ou un bloc (entre `{}`) possède une **portée locale** et n'existe pas en dehors.\n\n### 🔵 Résumé express (Spécial Test)\n- Maîtriser la **déclaration des variables** et leurs types de base.\n- Connaître par cœur la syntaxe des **conditions** (`if\/else`) et des **boucles** (`for`\/`while`).\n- Savoir lire un extrait de code simple pour prédire ce qu'il affiche via `std::cout`.",
+    "render_info": "Subject: 2i2d - SIN ( Scientific: false )",
+    "comment": "problèmes d'affichage avec le markdown",
+    "is_error": false,
+    "success": true
   }
 ]
