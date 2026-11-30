@@ -157,6 +157,21 @@
       "total_ai_credits": 0,
       "weekly_ai_credits": 0,
       "monthly_ai_credits": 0
+    },
+    "ed9e015e6b6d8ef5": {
+      "city": "Coueron",
+      "region": "Pays de la Loire",
+      "device_model": "moto e14",
+      "device_manufacturer": "motorola",
+      "android_api": 34,
+      "app_version": "1.4.1",
+      "first_seen": "2026-11-28",
+      "last_seen": "2026-11-30",
+      "days_active_last_30": 3,
+      "grade_level": "TSTI2D3",
+      "total_ai_credits": 0,
+      "weekly_ai_credits": 0,
+      "monthly_ai_credits": 0
     }
   }
 }
