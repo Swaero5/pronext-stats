@@ -223,16 +223,16 @@
       "monthly_ai_credits": 1
     },
     "ed9e015e6b6d8ef5": {
-      "city": "Coueron",
-      "region": "Pays de la Loire",
+      "city": "Inconnu",
+      "region": "Inconnu",
       "device_model": "moto e14",
       "device_manufacturer": "motorola",
       "android_api": 34,
       "app_version": "1.4.1",
-      "first_seen": "2026-11-29",
+      "first_seen": "2026-12-02",
       "last_seen": "2026-12-02",
-      "days_active_last_30": 4,
-      "grade_level": "TSTI2D3",
+      "days_active_last_30": 1,
+      "grade_level": "Inconnu",
       "total_ai_credits": 0,
       "weekly_ai_credits": 0,
       "monthly_ai_credits": 0
