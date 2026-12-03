@@ -237,5 +237,22 @@
       "weekly_ai_credits": 0,
       "monthly_ai_credits": 0
     }
+  },
+  "2026-12-03": {
+    "c8b35bd90222eef4": {
+      "city": "Nantes",
+      "region": "Pays de la Loire",
+      "device_model": "SM-S918B",
+      "device_manufacturer": "samsung",
+      "android_api": 37,
+      "app_version": "1.4.1",
+      "first_seen": "2026-11-28",
+      "last_seen": "2026-12-03",
+      "days_active_last_30": 5,
+      "grade_level": "TSTI2D3",
+      "total_ai_credits": 1,
+      "weekly_ai_credits": 1,
+      "monthly_ai_credits": 1
+    }
   }
 }
