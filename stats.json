@@ -255,15 +255,15 @@
       "monthly_ai_credits": 2
     },
     "ed9e015e6b6d8ef5": {
-      "city": "Coueron",
+      "city": "Nantes",
       "region": "Pays de la Loire",
       "device_model": "moto e14",
       "device_manufacturer": "motorola",
       "android_api": 34,
       "app_version": "1.4.1",
-      "first_seen": "2026-11-29",
+      "first_seen": "2026-12-02",
       "last_seen": "2026-12-03",
-      "days_active_last_30": 6,
+      "days_active_last_30": 3,
       "grade_level": "TSTI2D3",
       "total_ai_credits": 0,
       "weekly_ai_credits": 0,
