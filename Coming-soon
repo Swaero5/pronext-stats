@@ -1,0 +1,74 @@
+1. Vue Kanban Devoirs (Spécifique Tablette / Grands Écrans)
+•
+Structure à 3 colonnes horizontales :
+◦
+📌 À faire : Devoirs non commencés (trie par date d'échéance urgente).
+◦
+⏳ En cours / En révision : Devoirs entamés ou associés à une fiche de révision/quiz en cours.
+◦
+✅ Terminé : Devoirs faits.
+•
+Fonctionnalités clés :
+◦
+Cartes enrichies : Matière avec sa couleur dédiée, date limite avec alerte visuelle si < 24h, temps estimé de travail, et pastille des pièces jointes (PDF).
+◦
+Bouton d'action ou Drag & Drop pour faire glisser un devoir d'une colonne à l'autre.
+◦
+Filtre rapide en haut (Toutes les matières, Pour demain, Cette semaine).
+2. Analyse des Points Faibles (Écran Notes & Suggestions de Révision)
+•
+Algorithme d'analyse :
+i.
+Identification des matières où la moyenne de l'élève est inférieure à la moyenne de la classe ou < 12/20.
+ii.
+Détection des notes récentes en baisse significative par rapport à la moyenne de la matière.
+iii.
+Calcul d'un Score de Priorité de Révision.
+•
+Recommandations personnalisées dans GradesScreen / StatsScreen :
+◦
+Insertion d'une carte "Sujets à réviser en priorité".
+◦
+Boutons d'action directs sur chaque point faible :
+▪
+🗂️ Générer une fiche de révision IA (PenseBeteAssistant).
+▪
+❓ Lancer un Quiz de test (QuizScreen).
+3. Détection des Trous dans l'Emploi du Temps ➡️ Suggestion de Devoirs
+•
+Algorithme de détection :
+i.
+Analyse des cours de la journée (CourseDisplay) pour repérer les plages libres ≥ 45 min entre 8h et 18h (permanences, heures creuses).
+ii.
+Croisement avec la liste des devoirs urgents (HomeworkItem).
+•
+Affichage contextuel sur l'Accueil / Emploi du Temps :
+◦
+Carte d'alerte intelligente :
+💡 “Tu as 1h de libre à 14h00 (Permanence/CDI). Moment idéal pour faire ton devoir de Maths (Exercice p.42) !”
+◦
+Bouton d'action "Marquer comme fait" directement depuis la carte.
+4. Support Tablettes & Pliables (Adaptive Layouts List-DetailPane)
+•
+Mise en page 2 colonnes côte-à-côte dès que screenWidthDp >= 600dp :
+◦
+Emploi du Temps : Colonne gauche = Calendrier / Liste des jours | Colonne droite = Vue détaillée de la journée, devoirs associés et profs absents.
+◦
+Devoirs : Colonne gauche = Vue Kanban ou liste chronologique | Colonne droite = Détail du devoir sélectionné, consignes complètes, aperçu des PDF et bloc-notes.
+◦
+Notes : Colonne gauche = Liste des matières et moyennes | Colonne droite = Graphiques d'évolution + analyse des points faibles.
+🏆 Quel est le choix de PRIORITÉ idéal ?
+Voici l'ordre de développement recommandé (du plus fort impact/facilité au plus vaste) :
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ 🥇 PRIORITÉ 1 : Détection des trous & devoirs suggérés (Point 3)               │
+│ ➔ Impact immédiat sur tous les téléphones/tablettes sans refonte d'écran.       │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ 🥈 PRIORITÉ 2 : Analyse des points faibles dans les Notes (Point 2)             │
+│ ➔ Valeur pédagogique forte, s'intègre dans GradesScreen et l'IA de révision.    │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ 🥉 PRIORITÉ 3 : Vue Kanban Devoirs dédiée Tablette (Point 1)                    │
+│ ➔ Nouvelle page de test idéale pour les grands écrans.                          │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ 🏅 PRIORITÉ 4 : Layouts Adaptatifs Multi-Colonnes List-DetailPane (Point 4)     │
+│ ➔ Finalisation du support tablette global (Emploi du temps + Notes + Devoirs). │
+└─────────────────────────────────────────────────────────────────────────────────┘
