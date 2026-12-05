@@ -1,54 +1,191 @@
-1. Vue Kanban Devoirs (Spécifique Tablette / Grands Écrans)
-Structure à 3 colonnes horizontales :
-📌 À faire : Devoirs non commencés (trie par date d'échéance urgente).
-⏳ En cours / En révision : Devoirs entamés ou associés à une fiche de révision/quiz en cours.
-✅ Terminé : Devoirs faits.
-Fonctionnalités clés :
-Cartes enrichies : Matière avec sa couleur dédiée, date limite avec alerte visuelle si < 24h, temps estimé de travail, et pastille des pièces jointes (PDF).
-Bouton d'action ou Drag & Drop pour faire glisser un devoir d'une colonne à l'autre.
-Filtre rapide en haut (Toutes les matières, Pour demain, Cette semaine).
-2. Analyse des Points Faibles (Écran Notes & Suggestions de Révision)
-Algorithme d'analyse :
-1.Identification des matières où la moyenne de l'élève est inférieure à la moyenne de la classe ou < 12/20.
-2.Détection des notes récentes en baisse significative par rapport à la moyenne de la matière.
-3.Calcul d'un Score de Priorité de Révision.
-Recommandations personnalisées dans GradesScreen / StatsScreen :
-Insertion d'une carte "Sujets à réviser en priorité".
-Boutons d'action directs sur chaque point faible :
-🗂️ Générer une fiche de révision IA (PenseBeteAssistant).
-❓ Lancer un Quiz de test (QuizScreen).
-3. Détection des Trous dans l'Emploi du Temps ➡️ Suggestion de Devoirs
-Algorithme de détection :
-1.Analyse des cours de la journée (CourseDisplay) pour repérer les plages libres ≥ 45 min entre 8h et 18h (permanences, heures creuses).
-2.Croisement avec la liste des devoirs urgents (HomeworkItem).
+CAHIER DES CHARGES ÉVOLUTION DE L’APPLICATION SCOLAIRE
+===================================
 
-Affichage contextuel sur l'Accueil / Emploi du Temps :
+Objectif
 
-Carte d'alerte intelligente :
-💡 “Tu as 1h de libre à 14h00 (Permanence/CDI). Moment idéal pour faire ton devoir de Maths (Exercice p.42) !”
+Améliorer le suivi des devoirs, l’accompagnement des révisions et
+l’expérience sur tablette et grands écrans. Les fonctionnalités sont
+organisées selon l’ordre de priorité recommandé à la fin de ce document.
 
-Bouton d'action "Marquer comme fait" directement depuis la carte.
-4. Support Tablettes & Pliables (Adaptive Layouts List-DetailPane)
+1.  VUE KANBAN DES DEVOIRS Cible : tablettes et grands écrans
+    ————————————
 
-Mise en page 2 colonnes côte-à-côte dès que screenWidthDp >= 600dp :
+Structure
 
-Emploi du Temps : Colonne gauche = Calendrier / Liste des jours | Colonne droite = Vue détaillée de la journée, devoirs associés et profs absents.
+Afficher les devoirs dans trois colonnes horizontales :
 
-Devoirs : Colonne gauche = Vue Kanban ou liste chronologique | Colonne droite = Détail du devoir sélectionné, consignes complètes, aperçu des PDF et bloc-notes.
+À FAIRE Devoirs non commencés, triés par date d’échéance (les plus
+urgents en premier).
 
-Notes : Colonne gauche = Liste des matières et moyennes | Colonne droite = Graphiques d'évolution + analyse des points faibles.
-🏆 Quel est le choix de PRIORITÉ idéal ?
-Voici l'ordre de développement recommandé (du plus fort impact/facilité au plus vaste) :
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│ 🥇 PRIORITÉ 1 : Détection des trous & devoirs suggérés (Point 3)               │
-│ ➔ Impact immédiat sur tous les téléphones/tablettes sans refonte d'écran.       │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ 🥈 PRIORITÉ 2 : Analyse des points faibles dans les Notes (Point 2)             │
-│ ➔ Valeur pédagogique forte, s'intègre dans GradesScreen et l'IA de révision.    │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ 🥉 PRIORITÉ 3 : Vue Kanban Devoirs dédiée Tablette (Point 1)                    │
-│ ➔ Nouvelle page de test idéale pour les grands écrans.                          │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ 🏅 PRIORITÉ 4 : Layouts Adaptatifs Multi-Colonnes List-DetailPane (Point 4)     │
-│ ➔ Finalisation du support tablette global (Emploi du temps + Notes + Devoirs). │
-└─────────────────────────────────────────────────────────────────────────────────┘
+EN COURS / EN RÉVISION Devoirs commencés ou associés à une fiche de
+révision ou à un quiz en cours.
+
+TERMINÉ Devoirs réalisés.
+
+Fonctionnalités des cartes
+
+Chaque carte de devoir affiche : - La matière, avec une couleur
+dédiée. - La date limite, avec une alerte visuelle lorsque l’échéance
+est à moins de 24 heures. - Le temps de travail estimé. - Une pastille
+indiquant la présence de pièces jointes (PDF).
+
+Interactions
+
+-   Permettre le déplacement d’un devoir d’une colonne à l’autre par
+    glisser-déposer.
+-   Prévoir également un bouton d’action pour changer son statut.
+-   Ajouter des filtres rapides en haut de l’écran :
+    -   Toutes les matières
+    -   Pour demain
+    -   Cette semaine
+
+2.  ANALYSE DES POINTS FAIBLES Écrans concernés : Notes et suggestions
+    de révision ——————————————————
+
+Objectif
+
+Repérer les matières et notions qui nécessitent davantage de révisions,
+puis proposer des actions directement accessibles depuis l’application.
+
+Algorithme d’analyse
+
+1.  Identifier les matières dans lesquelles la moyenne de l’élève est :
+    -   inférieure à la moyenne de la classe ; ou
+    -   inférieure à 12/20.
+2.  Détecter les baisses récentes significatives par rapport à la
+    moyenne habituelle de la matière.
+3.  Calculer un score de priorité de révision à partir des indicateurs
+    disponibles.
+
+Intégration dans l’application
+
+Ajouter une carte « Sujets à réviser en priorité » dans GradesScreen
+et/ou StatsScreen.
+
+Actions proposées pour chaque point faible
+
+-   « Générer une fiche de révision IA » : ouvrir PenseBeteAssistant.
+-   « Lancer un quiz de test » : ouvrir QuizScreen.
+
+Résultat attendu
+
+L’élève identifie rapidement les matières à travailler et peut lancer
+une révision ciblée sans quitter l’écran des notes.
+
+3.  DÉTECTION DES PLAGES LIBRES ET SUGGESTION DE DEVOIRS Écrans
+    concernés : Accueil et emploi du temps ——————————————————
+
+Objectif
+
+Profiter des créneaux libres de la journée pour suggérer un devoir
+pertinent, en tenant compte de son urgence et du temps disponible.
+
+Algorithme de détection
+
+1.  Analyser les cours de la journée à partir de CourseDisplay.
+2.  Repérer les plages libres d’au moins 45 minutes, entre 8 h et 18 h
+    (permanences, heures creuses, créneaux au CDI, etc.).
+3.  Croiser ces créneaux avec les devoirs urgents issus de HomeworkItem.
+4.  Proposer un devoir adapté à la durée disponible et à son échéance.
+
+Affichage contextuel
+
+Afficher une carte d’alerte intelligente sur l’Accueil ou dans l’emploi
+du temps.
+
+Exemple de message : « Tu as 1 h de libre à 14 h (permanence/CDI).
+Moment idéal pour faire ton devoir de Maths : exercice p. 42 ! »
+
+Action directe
+
+Ajouter un bouton « Marquer comme fait » sur la carte afin de mettre à
+jour le statut du devoir sans devoir ouvrir sa fiche.
+
+Points d’attention
+
+-   Ne pas proposer un devoir déjà terminé.
+-   Vérifier que le temps estimé du devoir est compatible avec le
+    créneau.
+-   Éviter les suggestions lorsque le créneau est trop court ou que les
+    données nécessaires sont indisponibles.
+
+4.  SUPPORT DES TABLETTES ET DES APPAREILS PLIABLES Mise en page
+    adaptative List-DetailPane ————————————————–
+
+Règle générale
+
+Activer une mise en page à deux colonnes côte à côte lorsque
+screenWidthDp >= 600 dp.
+
+EMPLOI DU TEMPS
+
+Colonne gauche : - Calendrier. - Liste des jours.
+
+Colonne droite : - Détail de la journée sélectionnée. - Devoirs
+associés. - Informations sur les professeurs absents.
+
+DEVOIRS
+
+Colonne gauche : - Vue Kanban ou liste chronologique des devoirs.
+
+Colonne droite : - Détail du devoir sélectionné. - Consignes
+complètes. - Aperçu des PDF. - Bloc-notes.
+
+NOTES
+
+Colonne gauche : - Liste des matières. - Moyennes par matière.
+
+Colonne droite : - Graphiques d’évolution. - Analyse des points
+faibles. - Suggestions de révision.
+
+Comportement adaptatif
+
+Sur les écrans plus étroits, conserver une navigation adaptée sur une
+seule colonne. Sur les écrans d’au moins 600 dp, afficher simultanément
+la liste et le panneau de détail.
+
+5. ORDRE DE DÉVELOPPEMENT RECOMMANDÉ
+
+PRIORITÉ 1 — Détection des plages libres et devoirs suggérés Impact :
+élevé Complexité relative : limitée à modérée
+
+Pourquoi commencer ici ? Cette fonctionnalité apporte une aide immédiate
+sur les téléphones et les tablettes, sans nécessiter une refonte
+générale des écrans.
+
+PRIORITÉ 2 — Analyse des points faibles dans les notes Impact : élevé
+Complexité relative : modérée
+
+Pourquoi ensuite ? Elle apporte une forte valeur pédagogique et peut
+s’intégrer aux écrans GradesScreen et StatsScreen, ainsi qu’aux outils
+de révision assistés par IA.
+
+PRIORITÉ 3 — Vue Kanban des devoirs pour tablette Impact : important
+Complexité relative : modérée
+
+Pourquoi à cette étape ? Elle améliore nettement le suivi des devoirs
+sur les grands écrans et peut être développée comme une nouvelle page de
+test dédiée.
+
+PRIORITÉ 4 — Mise en page adaptative multi-colonnes Impact : global
+Complexité relative : plus vaste
+
+Pourquoi en dernier ? Cette étape finalise le support tablette à
+l’échelle de l’application : emploi du temps, notes et devoirs
+bénéficient tous du modèle List-DetailPane.
+
+6. SYNTHÈSE ET CRITÈRES DE RÉUSSITE
+
+Ordre de réalisation : 1. Détection des plages libres et suggestions de
+devoirs. 2. Analyse des points faibles et recommandations de révision.
+3. Vue Kanban des devoirs sur tablette. 4. Mise en page adaptative
+multi-colonnes.
+
+Critères de réussite : - Les suggestions de devoirs tiennent compte des
+créneaux libres et des échéances. - Les points faibles sont identifiés à
+partir de données de notes cohérentes. - Les actions de révision sont
+accessibles directement depuis les recommandations. - Le Kanban permet
+de visualiser et de mettre à jour rapidement l’état des devoirs. - Les
+écrans s’adaptent correctement aux téléphones, tablettes et appareils
+pliables. - Les informations restent cohérentes entre les différentes
+vues de l’application.
