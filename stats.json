@@ -304,15 +304,15 @@
   },
   "2026-12-05": {
     "6818b2c9d654052b": {
-      "city": "Nantes",
+      "city": "Coueron",
       "region": "Pays de la Loire",
       "device_model": "SM-X210",
       "device_manufacturer": "samsung",
       "android_api": 36,
       "app_version": "1.4.1",
-      "first_seen": "2026-11-28",
+      "first_seen": "2026-11-29",
       "last_seen": "2026-12-05",
-      "days_active_last_30": 4,
+      "days_active_last_30": 2,
       "grade_level": "TSTI2D3",
       "total_ai_credits": 0,
       "weekly_ai_credits": 0,
