@@ -8,7 +8,7 @@ Améliorer le suivi des devoirs, l'accompagnement des révisions et l'expérienc
 
 - [ ] **Priorité 1** : Détection des plages libres et suggestions de devoirs
 - [ ] **Priorité 2** : Analyse des points faibles dans les notes
-- [ ] **Priorité 3** : Vue Kanban des devoirs sur tablette
+- [X] **Priorité 3** : Vue Kanban des devoirs sur tablette
 - [ ] **Priorité 4** : Mise en page adaptative multi-colonnes
 
 ---
@@ -17,23 +17,22 @@ Améliorer le suivi des devoirs, l'accompagnement des révisions et l'expérienc
 
 ### Structure
 
-- [ ] Trois colonnes horizontales : À faire, En cours / En révision, Terminé
-- [ ] À faire : devoirs non commencés, triés par date d'échéance (urgents en premier)
-- [ ] En cours / En révision : devoirs commencés ou associés à une fiche de révision ou un quiz en cours
-- [ ] Terminé : devoirs réalisés
+- [X] Deux colonnes horizontales : À faire, Terminé
+- [x] À faire : devoirs non commencés, triés par date d'échéance (urgents en premier)
+- [X] Terminé : devoirs réalisés
 
 ### Cartes de devoir
 
-- [ ] Matière affichée avec couleur dédiée
-- [ ] Date limite avec alerte visuelle si échéance < 24 h
+- [X] Matière affichée avec couleur dédiée
+- [X] Date limite avec alerte visuelle si échéance < 24 h
 - [ ] Temps de travail estimé
-- [ ] Pastille indiquant la présence de pièces jointes (PDF)
+- [X] Pastille indiquant la présence de pièces jointes (PDF)
 
 ### Interactions
 
 - [ ] Glisser-déposer d'un devoir d'une colonne à l'autre
-- [ ] Bouton d'action pour changer le statut
-- [ ] Filtres rapides : Toutes les matières, Pour demain, Cette semaine
+- [X] Bouton d'action pour changer le statut
+- [X] Filtres rapides : Toutes les matières, Pour demain, Cette semaine
 
 ---
 
@@ -47,8 +46,8 @@ Améliorer le suivi des devoirs, l'accompagnement des révisions et l'expérienc
 
 ### Intégration
 
-- [ ] Carte « Sujets à réviser en priorité » dans GradesScreen et/ou StatsScreen
-- [ ] Action « Générer une fiche de révision IA » (ouvre PenseBeteAssistant)
+- [ ] Carte « Sujets à réviser en priorité » dans GradesScreen
+- [ ] Action « "jour" reviser "matiere" » (ouvre PenseBeteAssistant)
 - [ ] Action « Lancer un quiz de test » (ouvre QuizScreen)
 
 ---
@@ -65,7 +64,7 @@ Améliorer le suivi des devoirs, l'accompagnement des révisions et l'expérienc
 ### Affichage
 
 - [ ] Carte d'alerte intelligente sur l'Accueil ou l'emploi du temps
-- [ ] Message type : « Tu as 1 h de libre à 14 h. Moment idéal pour ton devoir de Maths ! »
+- [ ] Message type : « Tu as 1 h de libre à 14 h. Moment idéal pour réviser ton evaluation de Maths ! »
 - [ ] Bouton « Marquer comme fait » sur la carte
 
 ### Points d'attention
@@ -104,20 +103,19 @@ Améliorer le suivi des devoirs, l'accompagnement des révisions et l'expérienc
 
 - [ ] Redimensionnement instantané de l'UI au dépliage (écran externe → interne)
 - [ ] Aucune perte d'état : saisie en cours, position de défilement
+- [ ] Utiliser les tailles de fenêtre plutôt que des valeurs en dur
 
 ### Préservation de l'état
 
-- [ ] `rememberSaveable` au lieu de `remember` pour les états UI interactifs et champs de texte
+- [X] `rememberSaveable` au lieu de `remember` pour les états UI interactifs et champs de texte
 - [ ] `rememberLazyListState()` pour conserver la position de défilement des listes
 - [ ] Pas de `android:configChanges` dans le manifeste
 
 ---
 
-## Critères de réussite
 
-- [ ] Les suggestions tiennent compte des créneaux libres et des échéances
-- [ ] Les points faibles sont identifiés à partir de données de notes cohérentes
-- [ ] Les actions de révision sont accessibles depuis les recommandations
-- [ ] Le Kanban permet de visualiser et mettre à jour rapidement l'état des devoirs
-- [ ] Les écrans s'adaptent aux téléphones, tablettes et pliables
-- [ ] Les informations restent cohérentes entre les vues
+## Autres ameliorations/fonctionalités
+
+- [ ] Rendre le Pense bete pronote modifiable
+- [ ] 
+
