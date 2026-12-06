@@ -198,3 +198,14 @@ de visualiser et de mettre à jour rapidement l’état des devoirs. - Les
 écrans s’adaptent correctement aux téléphones, tablettes et appareils
 pliables. - Les informations restent cohérentes entre les différentes
 vues de l’application.
+
+
+Continuité d'affichage (App Continuity)
+
+◦ Lorsqu'un utilisateur passe de l'écran externe (fermé) à l'écran interne (déplié), l'application doit redimensionner son interface instantanément sans perdre l'état actuel (saisie en cours, position de défilement, etc.).
+5. Préservation robuste de l'état (State Preservation)
+Le changement de taille de fenêtre (pliage, dépliage, rotation) déclenche une récréation des activités/composables.
+• À faire :
+◦ Utilisez rememberSaveable au lieu de remember pour les états UI interactifs et les champs de texte.
+◦ Utilisez les états enregistrables pour les listes (rememberLazyListState()) pour que l'utilisateur ne perde pas sa position de défilement lorsqu'il plie ou déplie son téléphone.
+◦ Ne jamais utiliser android:configChanges dans le manifeste pour masquer les changements de configuration, car cela empêche l'application de recharger correctement ses ressources adaptatives.
