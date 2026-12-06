@@ -119,3 +119,84 @@ Améliorer le suivi des devoirs, l'accompagnement des révisions et l'expérienc
 - [ ] Rendre le Pense bete pronote modifiable
 - [ ] 
 
+
+
+
+{
+                        "N": "147#fZ8C1N3bFc6cpAr3CPpjlHzqteTs95IjM-MkA6VR8Sk",
+                        "descriptif": {
+                            "_T": 21,
+                            "V": "<div>Pour ceux qui ont fait la partie 1 du TD1, faire la partie 2 et le bonus sur feuille double \u00E0 rendre pour lundi prochain. Pour ceux qui on travaill\u00E9 sur le DS1, faire la partie 1 et 2 du TD1 + bonus sur feuille double, \u00E0 rendre pour lundi.</div>"
+                        },
+                        "avecMiseEnForme": false,
+                        "PourLe": {
+                            "_T": 7,
+                            "V": "07/12/2026"
+                        },
+                        "avecRendu": true,
+                        "genreRendu": 1,
+                        "TAFFait": false,
+                        "niveauDifficulte": 0,
+                        "duree": 0.0,
+                        "listeProfesseurs": {
+                            "_T": 24,
+                            "V": [
+                                {
+                                    "L": "M. HOURDEQUIN E.",
+                                    "N": "109#76Bbd0LtXvFqsxHyVGNAGtss5WuX1EVJ-76Ek2__uy4"
+                                }
+                            ]
+                        },
+                        "cahierDeTextes": {
+                            "_T": 24,
+                            "V": {
+                                "N": "18#4ESN7NmWiKX6sTpqWRhC482lh5zCXtQ6VWsSgLwfdNY"
+                            }
+                        },
+                        "cours": {
+                            "_T": 24,
+                            "V": {
+                                "N": "29#4SyB4K1eqD23iNh5RfKSMvL1MsdmV7Ifw6fFltXLeIQ"
+                            }
+                        },
+                        "DonneLe": {
+                            "_T": 7,
+                            "V": "02/12/2026"
+                        },
+                        "dateCDT": {
+                            "_T": 7,
+                            "V": "30/11/2026"
+                        },
+                        "Matiere": {
+                            "_T": 24,
+                            "V": {
+                                "L": "PHYSIQ.CHIMIE&MATHS",
+                                "N": "79#PV-C4i6UiWsV_WomAibEHIh5Y4pXaJdm_QiENLVP4G0"
+                            }
+                        },
+                        "CouleurFond": "#F00FF0",
+                        "nomPublic": "TSTI2D3",
+                        "ListeThemes": {
+                            "_T": 24,
+                            "V": []
+                        },
+                        "libelleCBTheme": "Des mati\u00E8res du travail \u00E0 faire",
+                        "ListePieceJointe": {
+                            "_T": 24,
+                            "V": [
+                                {
+                                    "L": "TD_ch1_ch2_exercice_bonus.pdf",
+                                    "N": "37#EJfwRvMfj4WPoWzLa_WPxR-oowZa_NjVU9v-Ut2lx3o",
+                                    "G": 1
+                                },
+                                {
+                                    "L": "TD_ch1_ch2_sujet.pdf",
+                                    "N": "37#BIEjE16gEWpOTFVWuCFEIskGxWtDCwHQIwf3BKBVPWE",
+                                    "G": 1
+                                }
+                            ]
+                        }
+                    },
+
+https://0440029t.index-education.net/pronote/FichiersExternes/db706eb293ebfe97e38e23308f6dbc244f5312b5b0a626be9c19747da75b69a89334ffb570b688c7ec992b72a983b18426ed08ad2d899af6d094ff3f9b0b4c12a4e677d731c13b2176481e9c490895b5/TD_ch1_ch2_exercice_bonus.pdf?Session=3989322
+https://0440029t.index-education.net/pronote/FichiersExternes/d2724ac7d8da101a78b5317d186dd92b3f27e144f4ba1e7c3bd79873775d221e8fe82c4539caaaaf056c948d1256b644f5e8dcf1b2c97f61f3b65a00c91b7b6c81d0dc2d608e9389052992259d2e8deb/TD_ch1_ch2_sujet.pdf?Session=3989322
