@@ -153,6 +153,9 @@ Sur les écrans plus étroits, conserver une navigation adaptée sur une
 seule colonne. Sur les écrans d’au moins 600 dp, afficher simultanément
 la liste et le panneau de détail.
 
+
+
+
 5. ORDRE DE DÉVELOPPEMENT RECOMMANDÉ
 
 PRIORITÉ 1 — Détection des plages libres et devoirs suggérés Impact :
@@ -198,6 +201,7 @@ de visualiser et de mettre à jour rapidement l’état des devoirs. - Les
 écrans s’adaptent correctement aux téléphones, tablettes et appareils
 pliables. - Les informations restent cohérentes entre les différentes
 vues de l’application.
+
 
 
 Continuité d'affichage (App Continuity)
