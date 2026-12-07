@@ -116,7 +116,7 @@ Améliorer le suivi des devoirs, l'accompagnement des révisions et l'expérienc
 
 ## Autres ameliorations/fonctionalités
 
-- [ ] Rendre le Pense bete pronote modifiable
+- [X] Rendre le Pense bete pronote modifiable
 - [ ] 
 
 
