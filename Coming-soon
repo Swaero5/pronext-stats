@@ -218,3 +218,5 @@ Le changement de taille de fenêtre (pliage, dépliage, rotation) déclenche une
 
 Date versions fonctionnelles:
 08/12 : 23:25
+08/12 : 23:44 - Suprimé la webview
+08/12 : 23:46 - reduis le nombre de requetes pronote.
