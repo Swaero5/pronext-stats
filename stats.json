@@ -462,19 +462,19 @@
   },
   "2026-12-09": {
     "c8b35bd90222eef4": {
-      "city": "Nantes",
-      "region": "Pays de la Loire",
+      "city": "Inconnu",
+      "region": "Inconnu",
       "device_model": "SM-S918B",
       "device_manufacturer": "samsung",
       "android_api": 37,
       "app_version": "1.4.1",
-      "first_seen": "2026-12-03",
+      "first_seen": "2026-12-09",
       "last_seen": "2026-12-09",
-      "days_active_last_30": 7,
-      "grade_level": "TSTI2D3",
-      "total_ai_credits": 9,
+      "days_active_last_30": 1,
+      "grade_level": "Inconnu",
+      "total_ai_credits": 0,
       "weekly_ai_credits": 0,
-      "monthly_ai_credits": 9
+      "monthly_ai_credits": 0
     },
     "ed9e015e6b6d8ef5": {
       "city": "Nantes",
