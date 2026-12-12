@@ -571,6 +571,21 @@
       "total_ai_credits": 0,
       "weekly_ai_credits": 0,
       "monthly_ai_credits": 0
+    },
+    "ca473951b30b6928": {
+      "city": "Inconnu",
+      "region": "Inconnu",
+      "device_model": "sdk_gphone16k_x86_64",
+      "device_manufacturer": "Google",
+      "android_api": 37,
+      "app_version": "1.4.1",
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "days_active_last_30": 1,
+      "grade_level": "Inconnu",
+      "total_ai_credits": 0,
+      "weekly_ai_credits": 0,
+      "monthly_ai_credits": 0
     }
   }
 }
